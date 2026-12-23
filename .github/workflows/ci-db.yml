@@ -23,7 +23,7 @@ jobs:
     env:
       PGURL: postgresql://postgres:postgres@localhost:5432/postgres
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: psql "$PGURL" -v ON_ERROR_STOP=1 -f infrastructure/db/ci-bootstrap.sql
       - name: Migrate an empty database
         run: |
